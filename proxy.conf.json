@@ -1,6 +1,6 @@
 {
-  "/": {
-    "target": "https://api.binance.com",
+  "/api/*": {
+    "target": "http://api.carloswu.com",
     "secure": true,
     "logLevel": "debug",
     "changeOrigin": true
