@@ -19,11 +19,12 @@ export const create = (body, res, next) => {
 
 export const upsert = (body, res, next) => {
   body = JSON.parse(body);
+  console.log(body)
   return Ticker.remove({})
   .then(() => Ticker.create(body) )
-  .then(success(res, 201))
+  // .then(success(res, 201))
   .catch(next)
-} 
+}
 
 // export const update = (body, res, db) => {
 //   body = JSON.parse(body);
