@@ -48,9 +48,6 @@ export async function requestAllOrders(symbol) {
                 console.log('historical order creation body::', b);
             })
         }
-        // response.status = response.statusCode;
-        //   ordersUpsert(resBody, response);
-
     });
     return get
 }
@@ -63,17 +60,5 @@ export default async function getAllOrders() {
     symbols.then((symbols) => {
         symbolsArray = symbols.map(x => x.symbol);
         setInterval(() => requestAllOrders(symbolsArray[startCount++]), 3000);
-        // symbolsArray.forEach((symbol, index) => {
-
-        //     // Token for each request
-        //     // Create new histOrders url per symbol
-        //     // Make one request per symbol
-        //     requestAllOrders(symbol).then(() => {
-        //         setTimeout(ordersPromise, index * 30000)
-        //     })
-
-
-        // });
-
     }).catch(e => console.log(e))
 }
